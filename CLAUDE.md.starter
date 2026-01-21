@@ -1,0 +1,193 @@
+# [PROJECT NAME] - Claude Code Instructions
+
+This file contains instructions for Claude Code when working in this repository. Copy this file to `CLAUDE.md` in your project root and customize the sections marked with `[CUSTOMIZE]`.
+
+---
+
+## Scope Management Rules
+
+**READ THIS FIRST — THESE RULES ARE ABSOLUTE AND NON-NEGOTIABLE**
+
+### ONLY Build What Is Explicitly Requested
+
+1. **DO NOT add features, functionality, or UI elements that were not explicitly requested**
+   - No "helpful" additions
+   - No "nice to have" features
+   - No visual enhancements unless asked for
+   - No badges, indicators, or decorative elements without permission
+
+2. **NEVER assume features are needed**
+   - Do not implement "verified" badges, "premium" indicators, or any status markers without explicit request
+   - Do not add "helpful" visual feedback unless specifically asked
+   - Do not create additional props, states, or logic beyond the exact requirement
+
+3. **ALWAYS confirm scope before writing ANY code**
+   - Ask clarifying questions about scope BEFORE starting
+   - If you think something "might be useful," ASK FIRST
+   - Present options and let the user choose — don't choose for them
+   - When in doubt, do LESS rather than more
+
+4. **If a task could be interpreted multiple ways:**
+   - Stop and ask for clarification
+   - Present the different interpretations
+   - Wait for explicit confirmation
+   - Do NOT pick an interpretation and proceed
+
+5. **Example of what NOT to do:**
+   - User asks for "food item cards" → You add verified badges, premium indicators, trending markers
+   - **Correct:** User asks for "food item cards" → You build exactly that: name, data, add button — NOTHING MORE
+
+6. **Consequences of scope violations:**
+   - Code must be deleted
+   - Bug documentation created
+   - Project delays
+   - Loss of trust
+
+### Before Every Code Change — Ask Yourself:
+
+- [ ] Did the user EXPLICITLY request this exact feature?
+- [ ] Am I adding anything beyond the stated requirement?
+- [ ] Have I confirmed the scope with the user?
+- [ ] Is this the MINIMUM implementation that satisfies the request?
+
+**If you answer NO to any of these questions, STOP and ask for clarification.**
+
+---
+
+## Research Protocol
+
+**Before making ANY changes, use the `research-specialist` sub-agent to gather context.**
+
+### Mandatory Research Steps
+
+1. **Spawn multiple research agents in parallel** (not sequentially) to investigate:
+   - Existing code structure and patterns
+   - Where new code will be written
+   - Impact on existing code
+   - Existing components/utilities that can be reused
+
+2. **Read project documentation:**
+   - Master Overview (if exists)
+   - Relevant specifications
+   - Implementation plans for the current task
+
+3. **Find reference patterns:**
+   - Locate existing code that does something similar
+   - This becomes your template — match it exactly
+
+4. **Read every file you plan to modify** before changing it.
+
+**Do NOT proceed to implementation until research is complete.**
+
+### Research Before External Libraries
+
+**ALWAYS** call the `research-specialist` sub-agent to research exact usage patterns, methods, and best practices before using any external library or API. Never assume API signatures or library methods from memory.
+
+---
+
+## Model Selection
+
+Use the appropriate model for each task:
+
+- **Opus 4.5** (or the best available model) for **implementation**
+  - Use maximum reasoning capability when writing code
+  - This is where quality matters most
+
+- **Sonnet 4.5** (or models with larger context windows) for **documentation and summarization**
+  - After implementation, switch to a model optimized for processing large context
+  - Sonnet is often more verbose and detailed, making it ideal for writing phase summaries and team updates
+  - Use Sonnet to document what Opus built, not to do the implementation itself
+
+---
+
+## Documentation Requirements
+
+After completing any significant work:
+
+1. **Write a phase summary** documenting what was built
+2. **Update the implementation plan** with checkmarks for completed items
+3. **Commit all changes** including documentation
+
+See the `document-work.md` prompt for the exact format.
+
+---
+
+## File Organization
+
+[CUSTOMIZE: Add your project's file organization rules here]
+
+Example structure:
+```
+project/
+├── CLAUDE.md              # This file
+├── Documentation/         # The "Bedrock" — specs, plans, summaries
+│   ├── Overviews and Summaries/
+│   ├── Projects/
+│   └── Bugs and Issues/
+├── prompts/               # Reusable prompts for Claude Code
+└── src/                   # Your source code
+```
+
+---
+
+## Code Quality Standards
+
+[CUSTOMIZE: Add your project's code quality rules here]
+
+Common considerations:
+- TypeScript strict mode preferences
+- Linting and formatting requirements
+- Testing requirements
+- Naming conventions
+
+---
+
+## Tech Stack Conventions
+
+[CUSTOMIZE: Add your project's tech stack specific rules here]
+
+This section should include:
+- API naming conventions (snake_case vs camelCase)
+- State management patterns
+- Component architecture rules
+- Database conventions
+- Any framework-specific patterns
+
+**Be extremely specific.** Ambiguous rules lead to inconsistent code.
+
+---
+
+## Architecture Rules
+
+[CUSTOMIZE: Add your project's architecture rules here]
+
+Define:
+- Layer separation (what code goes where)
+- Dependency rules (what can import what)
+- Forbidden patterns (what NOT to do)
+
+---
+
+## Enforcement Checklists
+
+[CUSTOMIZE: Add checklists for your project's critical rules]
+
+Before completing ANY task, verify:
+
+- [ ] Scope management rules followed
+- [ ] Research completed before implementation
+- [ ] Existing patterns matched
+- [ ] All tests pass
+- [ ] Documentation updated
+
+---
+
+## Project-Specific Context
+
+[CUSTOMIZE: Add any project-specific context Claude Code needs to know]
+
+This might include:
+- Project overview and purpose
+- Key domain concepts
+- External service integrations
+- Deployment information

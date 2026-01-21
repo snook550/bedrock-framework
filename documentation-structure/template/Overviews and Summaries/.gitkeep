@@ -1,0 +1,17 @@
+# Overviews and Summaries
+
+This folder contains specifications and reference documentation.
+
+## What Goes Here
+
+- Master-Overview.md — High-level project description
+- Feature folders containing:
+  - PRD.md — Product requirements
+  - Specification.md — Technical specification
+  - Mockups — Visual mockups from Phase 1
+
+## Creating a New Feature Folder
+
+1. Create a folder with the feature name: `[Feature Name]/`
+2. Add your PRD and mockups from Phase 1
+3. Add the specification after Phase 2
